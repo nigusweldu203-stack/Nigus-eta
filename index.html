@@ -1,158 +1,108 @@
 <!DOCTYPE html>
 <html lang="am">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ንጉስ ዕጣ</title>
-    <script src="https://telegram.org"></script>
-    <script>
-        const BOT_TOKEN = "9298095253:AAFq5m-9FnGnOJmmuvSN4ZB0AS8xWZ6Qq5g";
-        const ADMIN_CHAT_ID = "8243105494";
-        const GOOGLE_SCRIPT_URL = "https://google.com";
-    </script>
-    <style>
-        * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-        body { background: #131826; color: #fff; margin: 0; padding: 0 0 130px 0; }
-        .header { background: #1e2538; padding: 12px; text-align: center; font-size: 1.15rem; font-weight: bold; color: #f5a623; border-bottom: 1px solid #2d3748; position: sticky; top: 0; z-index: 100; }
-        .live-ticker { background: rgba(16, 185, 129, 0.15); border-bottom: 1px solid rgba(16, 185, 129, 0.3); color: #6ee7b7; padding: 8px 15px; font-size: 0.82rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .container { padding: 15px; }
-        .page { display: none; }
-        .page.active { display: block; }
-        .stats-bar { display: flex; justify-content: space-between; background: #1e2538; padding: 10px 15px; border-radius: 10px; margin-bottom: 12px; font-size: 0.9rem; }
-        .search-box { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #334155; background: #1e2538; color: #fff; margin-bottom: 12px; }
-        .number-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; max-height: 55vh; overflow-y: auto; }
-        .num-btn { background: #1e2538; border: 1px solid #334155; color: #fff; padding: 10px 2px; border-radius: 6px; text-align: center; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
-        .num-btn.selected { background: #f5a623; color: #000; border-color: #f5a623; }
-        .num-btn.sold { background: #ef4444; color: #fff; opacity: 0.45; pointer-events: none; text-decoration: line-through; }
-        .floating-checkout { position: fixed; bottom: 65px; left: 12px; right: 12px; background: #10b981; color: #fff; padding: 12px 15px; border-radius: 10px; display: none; justify-content: space-between; align-items: center; font-weight: bold; z-index: 999; cursor: pointer; }
-        .card { background: #1e2538; border-radius: 12px; padding: 15px; margin-bottom: 15px; border: 1px solid #2d3748; }
-        .acc-row { display: flex; justify-content: space-between; align-items: center; background: #131826; padding: 10px; border-radius: 8px; margin-top: 8px; }
-        .copy-btn { background: #334155; color: #fff; border: none; padding: 6px 12px; border-radius: 6px; cursor: pointer; }
-        .form-group { margin-bottom: 14px; }
-        label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #94a3b8; }
-        input[type="text"], input[type="tel"], textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #131826; color: #fff; font-size: 1rem; }
-        .file-box { border: 2px dashed #475569; padding: 20px; text-align: center; border-radius: 10px; cursor: pointer; color: #f5a623; }
-        .submit-btn { width: 100%; background: #f5a623; color: #000; font-weight: bold; font-size: 1.05rem; padding: 14px; border: none; border-radius: 10px; cursor: pointer; }
-        .buyer-item { background: #131826; border: 1px solid #2d3748; border-radius: 8px; padding: 12px; margin-bottom: 10px; }
-        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1e2538; display: flex; border-top: 1px solid #2d3748; z-index: 1000; }
-        .nav-item { flex: 1; text-align: center; padding: 10px 2px; color: #94a3b8; font-size: 0.72rem; cursor: pointer; }
-        .nav-item.active { color: #f5a623; font-weight: bold; }
-        .nav-icon { font-size: 1.25rem; display: block; margin-bottom: 3px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ንጉስ ዕጣ</title>
+<script src="https://telegram.org"></script>
+<script>
+const BOT_TOKEN = "9298095253:AAFq5m-9FnGnOJmmuvSN4ZB0AS8xWZ6Qq5g";
+const ADMIN_CHAT_ID = "8243105494";
+const GOOGLE_SCRIPT_URL = "https://google.com";
+</script>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}body{background:#131826;color:#fff;margin:0;padding:0 0 130px}
+.header{background:#1e2538;padding:12px;text-align:center;font-size:1.15rem;font-weight:bold;color:#f5a623;border-bottom:1px solid #2d3748;position:sticky;top:0;z-index:100}
+.ticker{background:rgba(16,185,129,.15);border-bottom:1px solid rgba(16,185,129,.3);color:#6ee7b7;padding:8px 15px;font-size:.82rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.container{padding:15px}.page{display:none}.page.active{display:block}
+.stats{display:flex;justify-content:space-between;background:#1e2538;padding:10px 15px;border-radius:10px;margin-bottom:12px;font-size:.9rem}
+.search{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#1e2538;color:#fff;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:55vh;overflow-y:auto}
+.btn{background:#1e2538;border:1px solid #334155;color:#fff;padding:10px 2px;border-radius:6px;text-align:center;font-weight:bold;font-size:.85rem;cursor:pointer}
+.btn.sel{background:#f5a623;color:#000;border-color:#f5a623}.btn.sold{background:#ef4444;opacity:.45;pointer-events:none;text-decoration:line-through}
+.float{position:fixed;bottom:65px;left:12px;right:12px;background:#10b981;color:#fff;padding:12px 15px;border-radius:10px;display:none;justify-content:space-between;font-weight:bold;z-index:999;cursor:pointer}
+.card{background:#1e2538;border-radius:12px;padding:15px;margin-bottom:15px;border:1px solid #2d3748}
+.acc{display:flex;justify-content:space-between;align-items:center;background:#131826;padding:10px;border-radius:8px;margin-top:8px}
+.cbtn{background:#334155;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer}
+.fg{margin-bottom:14px}label{display:block;margin-bottom:6px;font-size:.9rem;color:#94a3b8}
+input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#131826;color:#fff;font-size:1rem}
+.fbox{border:2px dashed #475569;padding:20px;text-align:center;border-radius:10px;cursor:pointer;color:#f5a623}
+.sbtn{width:100%;background:#f5a623;color:#000;font-weight:bold;font-size:1.05rem;padding:14px;border:none;border-radius:10px;cursor:pointer}
+.bitem{background:#131826;border:1px solid #2d3748;border-radius:8px;padding:12px;margin-bottom:10px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1e2538;display:flex;border-top:1px solid #2d3748;z-index:1000}
+.nitem{flex:1;text-align:center;padding:10px 2px;color:#94a3b8;font-size:.72rem;cursor:pointer}.nitem.active{color:#f5a623;font-weight:bold}
+.nicon{font-size:1.25rem;display:block;margin-bottom:3px}
+</style>
 </head>
 <body>
-
 <div class="header">👑 ንጉስ ዕጣ (1 - 600)</div>
-<div id="live-ticker" class="live-ticker">🔥 እንኳን ወደ ንጉስ ዕጣ በደህና መጡ! ዕድልዎን ይሞክሩ</div>
+<div id="ticker" class="ticker">🔥 እንኳን ወደ ንጉስ ዕጣ በደህና መጡ! ዕድልዎን ይሞክሩ</div>
 
-<div id="page-numbers" class="container page active">
-    <div class="stats-bar">
-        <span>ቀሪ ዕጣ: <strong id="rem-count" style="color:#10b981">600</strong></span>
-        <span>የተሸጠ: <strong id="sold-count" style="color:#ef4444">0</strong> / 600</span>
-    </div>
-    <input type="number" id="search-num" class="search-box" placeholder="🔍 ቁጥር ይፈልጉ (ከ1 እስከ 600)..." oninput="filterNumbers()">
-    <div id="number-grid" class="number-grid"></div>
+<div id="p-num" class="container page active">
+<div class="stats"><span>ቀሪ ዕጣ: <strong id="rem" style="color:#10b981">600</strong></span><span>የተሸጠ: <strong id="sold" style="color:#ef4444">0</strong> / 600</span></div>
+<input type="number" id="sq" class="search" placeholder="🔍 ቁጥር ይፈልጉ (1-600)..." oninput="filt()">
+<div id="grid" class="grid"></div>
 </div>
 
-<div id="page-register" class="container page">
-    <div class="card" style="border-style: dashed; border-color: #f5a623;">
-        <div style="color: #f5a623; font-weight: bold; margin-bottom: 5px;">
-            💳 የሚከፈል ብር: <span id="total-price-display" style="font-size:1.2rem; color:#fff;">0 ብር</span>
-        </div>
-        <small style="color:#94a3b8;">(የአንድ ዕጣ ዋጋ 500 ብር)</small>
-        <div class="acc-row">
-            <div><small style="color:#94a3b8">Telebirr</small><br><strong id="acc-telebirr">0969518700</strong></div>
-            <button class="copy-btn" onclick="copyText('acc-telebirr')">📋 Copy</button>
-        </div>
-        <div class="acc-row">
-            <div><small style="color:#94a3b8">CBE</small><br><strong id="acc-cbe">1000632679029</strong></div>
-            <button class="copy-btn" onclick="copyText('acc-cbe')">📋 Copy</button>
-        </div>
-    </div>
-    <div class="form-group">
-        <label>የተመረጡ ቁጥሮች (<span id="selected-count-label">0</span>)</label>
-        <textarea id="selected-num-input" rows="2" readonly placeholder="መጀመሪያ ከቁጥሮች ገጽ ይምረጡ"></textarea>
-    </div>
-    <div class="form-group"><label>ሙሉ ስም</label><input type="text" id="full-name" placeholder="ስምዎን ያስገቡ"></div>
-    <div class="form-group"><label>ስልክ ቁጥር</label><input type="tel" id="phone-num" placeholder="09..."></div>
-    <div class="form-group">
-        <label>Transaction ID</label>
-        <div style="display:flex; gap:8px;">
-            <input type="text" id="tx-id" placeholder="FT26351ZCK17">
-            <button type="button" class="copy-btn" onclick="pasteTxId()" style="background:#f5a623; color:#000; font-weight:bold;">📋 Paste</button>
-        </div>
-    </div>
-    <div class="form-group">
-        <label>የደረሰኝ ፎቶ</label>
-        <div class="file-box" onclick="document.getElementById('receipt-file').click()">
-            <span id="file-label">📷 ደረሰኝ ለመምረጥ እዚህ ይጫኑ</span>
-            <input type="file" id="receipt-file" accept="image/*" style="display:none" onchange="fileSelected(this)">
-        </div>
-    </div>
-    <button id="submit-btn" class="submit-btn" onclick="submitLottery()">ዕጣዎቹን ይመዝግቡ</button>
+<div id="p-reg" class="container page">
+<div class="card" style="border:1px dashed #f5a623">
+<div style="color:#f5a623;font-weight:bold;margin-bottom:5px">💳 የሚከፈል ብር: <span id="tot" style="font-size:1.2rem;color:#fff">0 ብር</span></div>
+<small style="color:#94a3b8">(የአንድ ዕጣ ዋጋ 500 ብር)</small>
+<div class="acc"><div><small style="color:#94a3b8">Telebirr</small><br><strong id="tb">0969518700</strong></div><button class="cbtn" onclick="cp('tb')">📋 Copy</button></div>
+<div class="acc"><div><small style="color:#94a3b8">CBE</small><br><strong id="cb">1000632679029</strong></div><button class="cbtn" onclick="cp('cb')">📋 Copy</button></div>
+</div>
+<div class="fg"><label>የተመረጡ ቁጥሮች (<span id="cnt">0</span>)</label><textarea id="snum" rows="2" readonly></textarea></div>
+<div class="fg"><label>ሙሉ ስም</label><input type="text" id="fn" placeholder="ስምዎን ያስገቡ"></div>
+<div class="fg"><label>ስልክ ቁጥር</label><input type="tel" id="ph" placeholder="09..."></div>
+<div class="fg"><label>Transaction ID</label><div style="display:flex;gap:8px"><input type="text" id="tx" placeholder="FT26351ZCK17"><button type="button" class="cbtn" onclick="pst()" style="background:#f5a623;color:#000;font-weight:bold">📋 Paste</button></div></div>
+<div class="fg"><label>የደረሰኝ ፎቶ</label><div class="fbox" onclick="document.getElementById('rf').click()"><span id="fl">📷 ደረሰኝ ለመምረጥ እዚህ ይጫኑ</span><input type="file" id="rf" accept="image/*" style="display:none" onchange="fs(this)"></div></div>
+<button id="sbtn" class="sbtn" onclick="sub()">ዕጣዎቹን ይመዝግቡ</button>
 </div>
 
-<div id="page-buyers" class="container page">
-    <div class="card">
-        <h3 style="margin-top:0; color:#f5a623;">👥 በቅርቡ ዕጣ የቆረጡ ሰዎች</h3>
-        <div id="buyers-list" style="color:#94a3b8;">መረጃ እየተጫነ ነው...</div>
-    </div>
-</div>
+<div id="p-buy" class="container page"><div class="card"><h3 style="margin-top:0;color:#f5a623">👥 በቅርቡ ዕጣ የቆረጡ ሰዎች</h3><div id="blist" style="color:#94a3b8">መረጃ እየተጫነ ነው...</div></div></div>
+<div id="p-my" class="container page"><div class="card"><h3 style="margin-top:0;color:#f5a623">🎫 የእኔ ዕጣዎች</h3><div id="mylist" style="color:#94a3b8">እስካሁን ምንም ዕጣ አልቆረጡም።</div></div></div>
+<div id="p-spin" class="container page"><div class="card" style="text-align:center"><h3 style="margin-top:0;color:#f5a623">🎡 የዕጣ ማውጫ መሽከርከሪያ</h3><p style="font-size:.85rem;color:#94a3b8">600ውም ቁጥሮች ሲያልቁ በራሱ ይሽከረከራል!</p><canvas id="wc" width="260" height="260"></canvas><div id="winb" style="background:#10b981;padding:15px;border-radius:10px;font-weight:bold;margin-top:15px;display:none"></div></div></div>
 
-<div id="page-mytickets" class="container page">
-    <div class="card">
-        <h3 style="margin-top:0; color:#f5a623;">🎫 የእኔ ዕጣዎች</h3>
-        <div id="my-tickets-list" style="color:#94a3b8;">እስካሁን ምንም ዕጣ አልቆረጡም።</div>
-    </div>
-</div>
+<div id="flt" class="float" onclick="tab('p-reg',document.querySelectorAll('.nitem')[1])"><span id="fsum">0 ቁጥር</span><span>ይቀጥሉ ➡️</span></div>
 
-<div id="page-spin" class="container page">
-    <div class="card" style="text-align:center;">
-        <h3 style="margin-top:0; color:#f5a623;">🎡 የዕጣ ማውጫ መሽከርከሪያ</h3>
-        <p style="font-size:0.85rem; color:#94a3b8;">600ውም ቁጥሮች ተሸጠው ሲያልቁ በራሱ ይሽከረከራል!</p>
-        <canvas id="wheelCanvas" width="280" height="280"></canvas>
-        <div id="winner-banner" style="background:#10b981; padding:15px; border-radius:10px; font-weight:bold; margin-top:15px; display:none;"></div>
-    </div>
-</div>
-
-<div id="floating-checkout" class="floating-checkout" onclick="switchTab('page-register', document.querySelectorAll('.nav-item')[1])">
-    <span id="float-summary">0 ቁጥር ተመርጧል</span>
-    <span>ይቀጥሉ ➡️</span>
-</div>
-
-<div class="bottom-nav">
-    <div class="nav-item active" onclick="switchTab('page-numbers', this)"><span class="nav-icon">🔢</span>ቁጥሮች</div>
-    <div class="nav-item" onclick="switchTab('page-register', this)"><span class="nav-icon">📝</span>መመዝገቢያ</div>
-    <div class="nav-item" onclick="switchTab('page-buyers', this)"><span class="nav-icon">👥</span>ተሳታፊዎች</div>
-    <div class="nav-item" onclick="switchTab('page-mytickets', this)"><span class="nav-icon">🎫</span>የእኔ ዕጣ</div>
-    <div class="nav-item" onclick="switchTab('page-spin', this)"><span class="nav-icon">🎡</span>ዕጣ ማውጫ</div>
+<div class="nav">
+<div class="nitem active" onclick="tab('p-num',this)"><span class="nicon">🔢</span>ቁጥሮች</div>
+<div class="nitem" onclick="tab('p-reg',this)"><span class="nicon">📝</span>መመዝገቢያ</div>
+<div class="nitem" onclick="tab('p-buy',this)"><span class="nicon">👥</span>ተሳታፊዎች</div>
+<div class="nitem" onclick="tab('p-my',this)"><span class="nicon">🎫</span>የእኔ ዕጣ</div>
+<div class="nitem" onclick="tab('p-spin',this)"><span class="nicon">🎡</span>ዕጣ ማውጫ</div>
 </div>
 
 <script>
-    const TICKET_PRICE = 500, TOTAL_NUMBERS = 600;
-    let soldNumbers = [], recentBuyers = [], selectedNums = [];
-    let myTickets = JSON.parse(localStorage.getItem('myTickets') || '[]');
-
-    if (window.Telegram && window.Telegram.WebApp) window.Telegram.WebApp.expand();
-
-    function renderNumbers() {
-        let html = '';
-        for (let i = 1; i <= TOTAL_NUMBERS; i++) {
-            let cls = 'num-btn' + (soldNumbers.includes(i) ? ' sold' : (selectedNums.includes(i) ? ' selected' : ''));
-            html += `<div class="${cls}" data-num="${i}" onclick="toggleNumber(${i})">${i}</div>`;
-        }
-        document.getElementById('number-grid').innerHTML = html;
-        document.getElementById('sold-count').innerText = soldNumbers.length;
-        document.getElementById('rem-count').innerText = TOTAL_NUMBERS - soldNumbers.length;
-        if (soldNumbers.length >= TOTAL_NUMBERS) triggerAutoSpin();
-    }
-
-    async function fetchLiveData() {
-        try {
-            const res = await fetch(GOOGLE_SCRIPT_URL);
-            const data = await res.json();
-            soldNumbers = data.soldNumbers || [];
-            recentBuyers = data.recentBuyers || [];
-            selectedNums = selectedNums.filter(n => !soldNumbers.includes(n));
-            updateUI();
-            renderNumbers();
+const P=500,T=600;let sold=[],buyers=[],sel=[],myt=JSON.parse(localStorage.getItem('myTickets')||'[]');
+if(window.Telegram&&window.Telegram.WebApp)window.Telegram.WebApp.expand();
+function rend(){
+let h='';for(let i=1;i<=T;i++){let c='btn'+(sold.includes(i)?' sold':(sel.includes(i)?' sel':''));h+='<div class="'+c+'" data-n="'+i+'" onclick="tog('+i+')">'+i+'</div>';}
+document.getElementById('grid').innerHTML=h;document.getElementById('sold').innerText=sold.length;document.getElementById('rem').innerText=T-sold.length;
+if(sold.length>=T)spin();
+}
+async function load(){
+try{const r=await fetch(GOOGLE_SCRIPT_URL),d=await r.json();sold=d.soldNumbers||[];buyers=d.recentBuyers||[];sel=sel.filter(function(n){return sold.indexOf(n)===-1;});ui();rend();ubuy();}catch(e){}
+}
+function tab(id,el){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.nitem').forEach(function(n){n.classList.remove('active');});document.getElementById(id).classList.add('active');if(el)el.classList.add('active');ui();}
+function filt(){const q=document.getElementById('sq').value;document.querySelectorAll('.btn').forEach(function(b){b.style.display=b.dataset.n.indexOf(q)!==-1?'block':'none';});}
+function tog(n){const i=sel.indexOf(n);i>-1?sel.splice(i,1):sel.push(n);sel.sort(function(a,b){return a-b;});ui();rend();}
+function ui(){
+const c=sel.length,t=c*P;document.getElementById('cnt').innerText=c;document.getElementById('tot').innerText=t.toLocaleString()+" ብር";
+document.getElementById('snum').value=c?sel.map(function(n){return "#"+n;}).join(", "):"";document.getElementById('fsum').innerText=c+" ቁጥር ("+t.toLocaleString()+" ብር)";
+document.getElementById('flt').style.display=(document.getElementById('p-num').classList.contains('active')&&c>0)?'flex':'none';
+}
+function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert("ተቀድቷል!");}
+async function pst(){try{document.getElementById('tx').value=await navigator.clipboard.readText();}catch(e){}}
+function fs(i){if(i.files[0])document.getElementById('fl').innerText="✅ "+i.files[0].name;}
+async function sub(){
+const n=document.getElementById('fn').value.trim(),p=document.getElementById('ph').value.trim(),tx=document.getElementById('tx').value.trim(),f=document.getElementById('rf').files[0];
+if(!sel.length||!n||!p||!tx||!f)return alert("ሁሉንም መረጃዎች እና ደረሰኝ ያስገቡ!");
+const b=document.getElementById('sbtn');b.disabled=true;b.innerText="⏳ እየተመዘገበ ነው...";
+const tm=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+try{
+const sr=await fetch(GOOGLE_SCRIPT_URL,{method:"POST",body:JSON.stringify({name:n,nums:sel,time:tm,phone:p,txId:tx})}),sd=await sr.json();
+if(sd.status!=="ok"){alert("❌ "+sd.message);await load();return;}
+const cap="👑 አዲስ ምዝገባ!\n🔢 ቁጥሮች ("+sel.length+"): "+sel.map(function(x){return "#"+x;}).join(", ")+"\n💰 ክፍያ: "+(sel.length*P).toLocaleString()+" ብር\n👤 ስም: "+n+"\n📞 ስልክ: "+p+"\n🧾 TxID: "+tx;
+const fd=new FormData();fd.append("chat_id",ADMIN_CHAT_ID);fd.append("photo",f);fd.append("caption",cap);
+const tr=await fetch("https://telegram.org"+BOT_TOKEN+"/sendPhoto",{method:"POST",body:fd}),td=await tr.json();
