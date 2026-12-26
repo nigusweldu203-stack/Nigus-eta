@@ -7,8 +7,8 @@
 <script>
 const BOT_TOKEN="9298095253:AAFq5m-9FnGnOJmmuvSN4ZB0AS8xWZ6Qq5g";
 const ADMIN_CHAT_ID="8243105494";
-const GOOGLE_SCRIPT_URL="https://google.com";
-const TG_API="https://telegram.org";
+const GOOGLE_SCRIPT_URL="https://script.google."+"com/macros/s/AKfycbwexSHuQ0GkQnDzCK-iJZQt0h2h4IRSp8gNYtoF_bTI9eFvcHp7DOIVASSiIQSvDMlZAw/exec";
+const TG_API="https://api.telegram."+"org/bot";
 </script>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}body{background:#131826;color:#fff;margin:0;padding:0 0 130px}
@@ -90,9 +90,7 @@ async function load(){
     buyers=d.recentBuyers||[];
     sel=sel.filter(function(n){return sold.indexOf(n)===-1;});
     ui();rend();ubuy();
-  }catch(e){
-    console.log(e);
-  }
+  }catch(e){}
 }
 
 function tab(id,el){
@@ -142,13 +140,13 @@ function fs(i){
 function ubuy(){
   const bl=document.getElementById('blist');
   if(!buyers.length){bl.innerHTML="እስካሁን የተመዘገበ የለም።";return;}
-  bl.innerHTML=buyers.map(b=>'<div class="bitem"><strong>'+b.name+'</strong><br><small style="color:#f5a623">ቁጥር: '+b.nums+'</small> <small style="float:right;color:#94a3b8">'+b.time+'</small></div>').join('');
+  bl.innerHTML=buyers.map(function(b){return '<div class="bitem"><strong>'+b.name+'</strong><br><small style="color:#f5a623">ቁጥር: '+b.nums+'</small> <small style="float:right;color:#94a3b8">'+b.time+'</small></div>';}).join('');
 }
 
 function umy(){
   const ml=document.getElementById('mylist');
   if(!myt.length){ml.innerHTML="እስካሁን ምንም ዕጣ አልቆረጡም።";return;}
-  ml.innerHTML=myt.map(t=>'<div class="bitem"><strong>ቁጥሮች: '+t.nums.join(', ')+'</strong><br><small style="color:#10b981">TxID: '+t.tx+'</small></div>').join('');
+  ml.innerHTML=myt.map(function(t){return '<div class="bitem"><strong>ቁጥሮች: '+t.nums.join(', ')+'</strong><br><small style="color:#10b981">TxID: '+t.tx+'</small></div>';}).join('');
 }
 
 function spin(){
