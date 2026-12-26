@@ -7,30 +7,36 @@
 <script>
 const BOT_TOKEN="9298095253:AAFq5m-9FnGnOJmmuvSN4ZB0AS8xWZ6Qq5g";
 const ADMIN_CHAT_ID="8243105494";
-const GOOGLE_SCRIPT_URL="https://script.google."+"com/macros/s/AKfycbwexSHuQ0GkQnDzCK-iJZQt0h2h4IRSp8gNYtoF_bTI9eFvcHp7DOIVASSiIQSvDMlZAw/exec";
-const TG_API="https://api.telegram."+"org/bot";
+const GOOGLE_SCRIPT_URL="https://script.google.com/macros/s/AKfycbwexSHuQ0GkQnDzCK-iJZQt0h2h4IRSp8gNYtoF_bTI9eFvcHp7DOIVASSiIQSvDMlZAw/exec";
+const TG_API="https://api.telegram.org/bot";
 </script>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}body{background:#131826;color:#fff;margin:0;padding:0 0 130px}
+*{box-sizing:border-box;font-family:sans-serif}
+body{background:#131826;color:#fff;margin:0;padding:0 0 130px}
 .header{background:#1e2538;padding:12px;text-align:center;font-size:1.15rem;font-weight:bold;color:#f5a623;border-bottom:1px solid #2d3748;position:sticky;top:0;z-index:100}
 .ticker{background:rgba(16,185,129,.15);border-bottom:1px solid rgba(16,185,129,.3);color:#6ee7b7;padding:8px 15px;font-size:.82rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.container{padding:15px}.page{display:none}.page.active{display:block}
+.container{padding:15px}
+.page{display:none}
+.page.active{display:block}
 .stats{display:flex;justify-content:space-between;background:#1e2538;padding:10px 15px;border-radius:10px;margin-bottom:12px;font-size:.9rem}
 .search{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#1e2538;color:#fff;margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:55vh;overflow-y:auto}
 .btn{background:#1e2538;border:1px solid #334155;color:#fff;padding:10px 2px;border-radius:6px;text-align:center;font-weight:bold;font-size:.85rem;cursor:pointer}
-.btn.sel{background:#f5a623;color:#000;border-color:#f5a623}.btn.sold{background:#ef4444;opacity:.45;pointer-events:none;text-decoration:line-through}
+.btn.sel{background:#f5a623;color:#000;border-color:#f5a623}
+.btn.sold{background:#ef4444;opacity:.45;pointer-events:none;text-decoration:line-through}
 .float{position:fixed;bottom:65px;left:12px;right:12px;background:#10b981;color:#fff;padding:12px 15px;border-radius:10px;display:none;justify-content:space-between;font-weight:bold;z-index:999;cursor:pointer}
 .card{background:#1e2538;border-radius:12px;padding:15px;margin-bottom:15px;border:1px solid #2d3748}
 .acc{display:flex;justify-content:space-between;align-items:center;background:#131826;padding:10px;border-radius:8px;margin-top:8px}
 .cbtn{background:#334155;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer}
-.fg{margin-bottom:14px}label{display:block;margin-bottom:6px;font-size:.9rem;color:#94a3b8}
+.fg{margin-bottom:14px}
+label{display:block;margin-bottom:6px;font-size:.9rem;color:#94a3b8}
 input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #334155;background:#131826;color:#fff;font-size:1rem}
 .fbox{border:2px dashed #475569;padding:20px;text-align:center;border-radius:10px;cursor:pointer;color:#f5a623}
 .sbtn{width:100%;background:#f5a623;color:#000;font-weight:bold;font-size:1.05rem;padding:14px;border:none;border-radius:10px;cursor:pointer}
 .bitem{background:#131826;border:1px solid #2d3748;border-radius:8px;padding:12px;margin-bottom:10px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#1e2538;display:flex;border-top:1px solid #2d3748;z-index:1000}
-.nitem{flex:1;text-align:center;padding:10px 2px;color:#94a3b8;font-size:.72rem;cursor:pointer}.nitem.active{color:#f5a623;font-weight:bold}
+.nitem{flex:1;text-align:center;padding:10px 2px;color:#94a3b8;font-size:.72rem;cursor:pointer}
+.nitem.active{color:#f5a623;font-weight:bold}
 .nicon{font-size:1.25rem;display:block;margin-bottom:3px}
 </style>
 </head>
@@ -59,7 +65,7 @@ input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #33415
 <div id="p-buy" class="container page"><div class="card"><h3 style="margin-top:0;color:#f5a623">👥 በቅርቡ ዕጣ የቆረጡ ሰዎች</h3><div id="blist" style="color:#94a3b8">መረጃ እየተጫነ ነው...</div></div></div>
 <div id="p-my" class="container page"><div class="card"><h3 style="margin-top:0;color:#f5a623">🎫 የእኔ ዕጣዎች</h3><div id="mylist" style="color:#94a3b8">እስካሁን ምንም ዕጣ አልቆረጡም።</div></div></div>
 <div id="p-spin" class="container page"><div class="card" style="text-align:center"><h3 style="margin-top:0;color:#f5a623">🎡 የዕጣ ማውጫ መሽከርከሪያ</h3><p style="font-size:.85rem;color:#94a3b8">600ውም ቁጥሮች ሲያልቁ በራሱ ይሽከረከራል!</p><canvas id="wc" width="260" height="260"></canvas><div id="winb" style="background:#10b981;padding:15px;border-radius:10px;font-weight:bold;margin-top:15px;display:none"></div></div></div>
-<div id="flt" class="float" onclick="tab('p-reg',document.querySelectorAll('.nitem')[1])"><span id="fsum">0 ቁጥር</span><span>ይቀጥሉ ➡️</span></div>
+<div id="flt" class="float" onclick="tab('p-reg',document.querySelectorAll('.nitem').item(1))"><span id="fsum">0 ቁጥር</span><span>ይቀጥሉ ➡️</span></div>
 <div class="nav">
 <div class="nitem active" onclick="tab('p-num',this)"><span class="nicon">🔢</span>ቁጥሮች</div>
 <div class="nitem" onclick="tab('p-reg',this)"><span class="nicon">📝</span>መመዝገቢያ</div>
@@ -68,7 +74,8 @@ input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #33415
 <div class="nitem" onclick="tab('p-spin',this)"><span class="nicon">🎡</span>ዕጣ ማውጫ</div>
 </div>
 <script>
-const P=500,T=600;let sold=[],buyers=[],sel=[],myt=JSON.parse(localStorage.getItem('myTickets')||'[]');
+const P=500,T=600;
+let sold=new Array(),buyers=new Array(),sel=new Array(),myt=JSON.parse(localStorage.getItem('myTickets')||'[]');
 
 function rend(){
   let h='';
@@ -86,8 +93,8 @@ async function load(){
   try{
     const r=await fetch(GOOGLE_SCRIPT_URL);
     const d=await r.json();
-    sold=d.soldNumbers||[];
-    buyers=d.recentBuyers||[];
+    sold=d.soldNumbers||new Array();
+    buyers=d.recentBuyers||new Array();
     sel=sel.filter(function(n){return sold.indexOf(n)===-1;});
     ui();rend();ubuy();
   }catch(e){}
@@ -134,7 +141,7 @@ async function pst(){
 }
 
 function fs(i){
-  if(i.files[0])document.getElementById('fl').innerText="✅ "+i.files[0].name;
+  if(i.files.item(0))document.getElementById('fl').innerText="✅ "+i.files.item(0).name;
 }
 
 function ubuy(){
@@ -155,5 +162,4 @@ function spin(){
 }
 
 async function sub(){
-  const n=document.getElementById('fn').value.trim(),p=document.getElementById('ph').value.trim(),tx=document.getElementById('tx').value.trim(),f=document.getElementById('rf').files[0];
-  if(!sel.length||!n||!p||!tx||!f)return alert("ሁሉንም መረጃዎች እና ደረሰኝ ያስገቡ!");
+  const n=document.getElementById('fn').value.trim(),p=document.getElementById('ph').value.trim(),tx=document.getElementById('tx').value.trim(),f=document.getElementById('rf').files.item(0);
