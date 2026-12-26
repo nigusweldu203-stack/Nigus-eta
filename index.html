@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html = r'''<!DOCTYPE html>
 <html lang="am">
 <head>
 <meta charset="UTF-8">
@@ -163,3 +163,50 @@ function spin(){
 
 async function sub(){
   const n=document.getElementById('fn').value.trim(),p=document.getElementById('ph').value.trim(),tx=document.getElementById('tx').value.trim(),f=document.getElementById('rf').files.item(0);
+  if(!sel.length||!n||!p||!tx||!f)return alert("ሁሉንም መረጃዎች እና ደረሰኝ ያስገቡ!");
+  const b=document.getElementById('sbtn');
+  b.disabled=true;
+  b.innerText="⏳ እየተመዘገበ ነው...";
+  const now=new Date();
+  const tm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  try{
+    const sr=await fetch(GOOGLE_SCRIPT_URL,{method:"POST",body:JSON.stringify({name:n,nums:sel,time:tm,phone:p,txId:tx})});
+    const sd=await sr.json();
+    if(sd.status!=="ok"){
+      alert("❌ "+sd.message);
+      b.disabled=false;
+      b.innerText="ዕጣዎቹን ይመዝግቡ";
+      await load();
+      return;
+    }
+    const cap="👑 አዲስ ምዝገባ!\n🔢 ቁጥሮች ("+sel.length+"): "+sel.map(function(x){return"#"+x;}).join(", ")+"\n💰 ክፍያ: "+(sel.length*P).toLocaleString()+" ብር\n👤 ስም: "+n+"\n📞 ስልክ: "+p+"\n🧾 TxID: "+tx;
+    const fd=new FormData();
+    fd.append("chat_id",ADMIN_CHAT_ID);
+    fd.append("photo",f);
+    fd.append("caption",cap);
+    await fetch(TG_API+BOT_TOKEN+"/sendPhoto",{method:"POST",body:fd});
+    myt.push({nums:sel.slice(),tx:tx});
+    localStorage.setItem('myTickets',JSON.stringify(myt));
+    alert("✅ ዕጣዎ በተሳካ ሁኔታ ተመዝግቧል!");
+    sel=new Array();
+    document.getElementById('fn').value='';
+    document.getElementById('ph').value='';
+    document.getElementById('tx').value='';
+    umy();
+    await load();
+    tab('p-my',document.querySelectorAll('.nitem').item(3));
+  }catch(e){
+    alert("ስህተት ተፈጥሯል፣ እባክዎ እንደገና ይሞክሩ!");
+  }
+  b.disabled=false;
+  b.innerText="ዕጣዎቹን ይመዝግቡ";
+}
+
+rend();
+umy();
+load();
+</script>
+</body>
+</html>'''
+print("Parens:", html.count('('), html.count(')'))
+print("Braces:", html.count('{'), html.count('}'))
