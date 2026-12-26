@@ -7,8 +7,8 @@
 <script>
 const BOT_TOKEN="9298095253:AAFq5m-9FnGnOJmmuvSN4ZB0AS8xWZ6Qq5g";
 const ADMIN_CHAT_ID="8243105494";
-const GOOGLE_SCRIPT_URL="https://script.google."+"com/macros/s/AKfycbwexSHuQ0GkQnDzCK-iJZQt0h2h4IRSp8gNYtoF_bTI9eFvcHp7DOIVASSiIQSvDMlZAw/exec";
-const TG_API="https://api.telegram."+"org/bot";
+const GOOGLE_SCRIPT_URL="https://google.com";
+const TG_API="https://telegram.org";
 </script>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}body{background:#131826;color:#fff;margin:0;padding:0 0 130px}
@@ -69,27 +69,93 @@ input,textarea{width:100%;padding:12px;border-radius:8px;border:1px solid #33415
 </div>
 <script>
 const P=500,T=600;let sold=[],buyers=[],sel=[],myt=JSON.parse(localStorage.getItem('myTickets')||'[]');
+
 function rend(){
-let h='';for(let i=1;i<=T;i++){let c='btn'+(sold.indexOf(i)!==-1?' sold':(sel.indexOf(i)!==-1?' sel':''));h+='<div class="'+c+'" data-n="'+i+'" onclick="tog('+i+')">'+i+'</div>';}
-document.getElementById('grid').innerHTML=h;document.getElementById('sold').innerText=sold.length;document.getElementById('rem').innerText=T-sold.length;
-if(sold.length>=T)spin();
+  let h='';
+  for(let i=1;i<=T;i++){
+    let c='btn'+(sold.indexOf(i)!==-1?' sold':(sel.indexOf(i)!==-1?' sel':''));
+    h+='<div class="'+c+'" data-n="'+i+'" onclick="tog('+i+')">'+i+'</div>';
+  }
+  document.getElementById('grid').innerHTML=h;
+  document.getElementById('sold').innerText=sold.length;
+  document.getElementById('rem').innerText=T-sold.length;
+  if(sold.length>=T) spin();
 }
-async function load(){try{const r=await fetch(GOOGLE_SCRIPT_URL),d=await r.json();sold=d.soldNumbers||[];buyers=d.recentBuyers||[];sel=sel.filter(function(n){return sold.indexOf(n)===-1;});ui();rend();ubuy();}catch(e){}}
-function tab(id,el){document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});document.querySelectorAll('.nitem').forEach(function(n){n.classList.remove('active');});document.getElementById(id).classList.add('active');if(el)el.classList.add('active');ui();}
-function filt(){const q=document.getElementById('sq').value;document.querySelectorAll('.btn').forEach(function(b){b.style.display=b.dataset.n.indexOf(q)!==-1?'block':'none';});}
-function tog(n){const i=sel.indexOf(n);i>-1?sel.splice(i,1):sel.push(n);sel.sort(function(a,b){return a-b;});ui();rend();}
-function ui(){const c=sel.length,t=c*P;document.getElementById('cnt').innerText=c;document.getElementById('tot').innerText=t.toLocaleString()+" ብር";document.getElementById('snum').value=c?sel.map(function(n){return"#"+n;}).join(", "):"";document.getElementById('fsum').innerText=c+" ቁጥር ("+t.toLocaleString()+" ብር)";document.getElementById('flt').style.display=(document.getElementById('p-num').classList.contains('active')&&c>0)?'flex':'none';}
-function cp(id){navigator.clipboard.writeText(document.getElementById(id).innerText);alert("ተቀድቷል!");}
-async function pst(){try{document.getElementById('tx').value=await navigator.clipboard.readText();}catch(e){}}
-function fs(i){if(i.files[0])document.getElementById('fl').innerText="✅ "+i.files[0].name;}
+
+async function load(){
+  try{
+    const r=await fetch(GOOGLE_SCRIPT_URL);
+    const d=await r.json();
+    sold=d.soldNumbers||[];
+    buyers=d.recentBuyers||[];
+    sel=sel.filter(function(n){return sold.indexOf(n)===-1;});
+    ui();rend();ubuy();
+  }catch(e){
+    console.log(e);
+  }
+}
+
+function tab(id,el){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.nitem').forEach(function(n){n.classList.remove('active');});
+  document.getElementById(id).classList.add('active');
+  if(el)el.classList.add('active');
+  ui();
+}
+
+function filt(){
+  const q=document.getElementById('sq').value;
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.style.display=b.dataset.n.indexOf(q)!==-1?'block':'none';
+  });
+}
+
+function tog(n){
+  const i=sel.indexOf(n);
+  i>-1?sel.splice(i,1):sel.push(n);
+  sel.sort(function(a,b){return a-b;});
+  ui();rend();
+}
+
+function ui(){
+  const c=sel.length,t=c*P;
+  document.getElementById('cnt').innerText=c;
+  document.getElementById('tot').innerText=t.toLocaleString()+" ብር";
+  document.getElementById('snum').value=c?sel.map(function(n){return"#"+n;}).join(", "):"";
+  document.getElementById('fsum').innerText=c+" ቁጥር ("+t.toLocaleString()+" ብር)";
+  document.getElementById('flt').style.display=(document.getElementById('p-num').classList.contains('active')&&c>0)?'flex':'none';
+}
+
+function cp(id){
+  navigator.clipboard.writeText(document.getElementById(id).innerText);
+  alert("ተቀድቷል!");
+}
+
+async function pst(){
+  try{document.getElementById('tx').value=await navigator.clipboard.readText();}catch(e){}
+}
+
+function fs(i){
+  if(i.files[0])document.getElementById('fl').innerText="✅ "+i.files[0].name;
+}
+
+function ubuy(){
+  const bl=document.getElementById('blist');
+  if(!buyers.length){bl.innerHTML="እስካሁን የተመዘገበ የለም።";return;}
+  bl.innerHTML=buyers.map(b=>'<div class="bitem"><strong>'+b.name+'</strong><br><small style="color:#f5a623">ቁጥር: '+b.nums+'</small> <small style="float:right;color:#94a3b8">'+b.time+'</small></div>').join('');
+}
+
+function umy(){
+  const ml=document.getElementById('mylist');
+  if(!myt.length){ml.innerHTML="እስካሁን ምንም ዕጣ አልቆረጡም።";return;}
+  ml.innerHTML=myt.map(t=>'<div class="bitem"><strong>ቁጥሮች: '+t.nums.join(', ')+'</strong><br><small style="color:#10b981">TxID: '+t.tx+'</small></div>').join('');
+}
+
+function spin(){
+  document.getElementById('winb').style.display='block';
+  document.getElementById('winb').innerText="🎉 ዕጣው እየወጣ ነው...";
+}
+
 async function sub(){
-const n=document.getElementById('fn').value.trim(),p=document.getElementById('ph').value.trim(),tx=document.getElementById('tx').value.trim(),f=document.getElementById('rf').files[0];
-if(!sel.length||!n||!p||!tx||!f)return alert("ሁሉንም መረጃዎች እና ደረሰኝ ያስገቡ!");
-const b=document.getElementById('sbtn');b.disabled=true;b.innerText="⏳ እየተመዘገበ ነው...";
-const tm=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
-try{
-const sr=await fetch(GOOGLE_SCRIPT_URL,{method:"POST",body:JSON.stringify({name:n,nums:sel,time:tm,phone:p,txId:tx})}),sd=await sr.json();
-if(sd.status!=="ok"){alert("❌ "+sd.message);await load();return;}
-const cap="👑 አዲስ ምዝገባ!\n🔢 ቁጥሮች ("+sel.length+"): "+sel.map(function(x){return"#"+x;}).join(", ")+"\n💰 ክፍያ: "+(sel.length*P).toLocaleString()+" ብር\n👤 ስም: "+n+"\n📞 ስልክ: "+p+"\n🧾 TxID: "+tx;
-const fd=new FormData();fd.append("chat_id",ADMIN_CHAT_ID);fd.append("photo",f);fd.append("caption",cap);
-const tr=await fetch(TG_API+BOT_TOKEN+"/sendPhoto",{method:"POST",body:fd}),td=await tr.json();
+  const n=document.getElementById('fn').value.trim(),p=document.getElementById('ph').value.trim(),tx=document.getElementById('tx').value.trim(),f=document.getElementById('rf').files[0];
+  if(!sel.length||!n||!p||!tx||!f)return alert("ሁሉንም መረጃዎች እና ደረሰኝ ያስገቡ!");
